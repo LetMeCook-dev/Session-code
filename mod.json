@@ -1,0 +1,24 @@
+{
+    "geode": "6.0.0",
+    "gd": { "win": "2.2091", "android": "2.2091", "mac": "2.2091", "ios": "2.2091" },
+    "version": "v1.0.0",
+    "id": "broder.session-coach",
+    "name": "Session Coach",
+    "developer": "Broder",
+    "description": "Tells you when grinding has stopped helping.",
+    "settings": {
+        "enabled": { "type": "bool", "name": "Enabled", "default": true },
+        "recent-attempts": { "type": "int", "name": "Recent attempts compared", "default": 50, "min": 5, "max": 500 },
+        "drop-percent": { "type": "int", "name": "Strictness (%)", "description": "Remind when your recent median falls below this % of your best. Higher reminds sooner.", "default": 70, "min": 10, "max": 100 },
+        "far-mode": { "type": "string", "name": "What counts as far", "description": "The reminder waits for a death this far.", "default": "Of session best", "one-of": ["Of session best", "Of whole level", "Every death"] },
+        "far-percent": { "type": "int", "name": "Far run (%)", "default": 50, "min": 0, "max": 100 },
+        "min-session-minutes": { "type": "int", "name": "Quiet for first (minutes)", "default": 15, "min": 0, "max": 240 },
+        "cooldown-minutes": { "type": "int", "name": "Minutes between reminders", "default": 10, "min": 0, "max": 240 },
+        "snooze-minutes": { "type": "int", "name": "Snooze length (minutes)", "default": 30, "min": 1, "max": 240 },
+        "idle-reset-minutes": { "type": "int", "name": "Fresh start after break (minutes)", "default": 30, "min": 5, "max": 240 },
+        "break-minutes": { "type": "int", "name": "Suggested break (minutes)", "default": 5, "min": 1, "max": 60 },
+        "style": { "type": "string", "name": "Reminder style", "default": "Pause and popup", "one-of": ["Pause and popup", "Small toast"] },
+        "toast-seconds": { "type": "int", "name": "Toast length (seconds)", "default": 3, "min": 1, "max": 10 },
+        "message": { "type": "string", "name": "Message", "description": "You can use {peak}, {break}, {recent} and {best}.", "default": "You peaked {peak} min ago. Take {break} min off? Recent: {recent}%, best: {best}%." }
+    }
+}
